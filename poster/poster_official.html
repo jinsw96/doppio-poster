@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doppio poster</title>
+<style>
+  @import url('outfit-local.css');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1350px; }
+  body {
+    background:#3B2C56;
+    font-family:'Outfit', -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color:#F3EEE9; position:relative; overflow:hidden;
+  }
+  .grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(to right, rgba(243,238,233,.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243,238,233,.05) 1px, transparent 1px);
+    background-size:90px 90px;
+  }
+  .blob {
+    position:absolute; width:820px; height:820px; border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #F0664A 0%, #F4A47E 40%, rgba(240,102,74,0) 72%);
+    filter:blur(22px); opacity:.42; right:-320px; top:-320px;
+  }
+  .wrap { position:relative; padding:74px 78px 66px; height:100%; display:flex; flex-direction:column; }
+
+  .logo { width:430px; height:130px; display:block; }
+
+  h1 { font-size:96px; line-height:.99; letter-spacing:-3.6px; font-weight:700; margin-top:66px; }
+  h1 em { font-style:normal; color:#F4A47E; }
+  .sub { margin-top:28px; font-size:29px; line-height:1.45; color:rgba(243,238,233,.9); max-width:850px; font-weight:400; }
+  .sub b { color:#fff; font-weight:600; }
+
+  .chips { display:flex; flex-wrap:wrap; gap:13px; margin-top:34px; }
+  .chip {
+    border:1.8px solid rgba(243,238,233,.45); border-radius:999px;
+    padding:14px 25px; font-size:22px; color:#F3EEE9; font-weight:400;
+  }
+  .chip.on { background:#F0664A; border-color:#F0664A; color:#2A1E3F; font-weight:600; }
+
+  .card {
+    margin-top:38px; background:rgba(243,238,233,.97); color:#2A1E3F;
+    border-radius:26px; padding:30px 36px 26px; box-shadow:0 26px 60px rgba(0,0,0,.30);
+  }
+  .card-h { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  .card-h .t { font-size:20px; letter-spacing:2.4px; text-transform:uppercase; color:#7A6A93; font-weight:600; }
+  .rec { display:flex; align-items:center; gap:9px; font-size:19px; color:#D2461F; font-weight:600; }
+  .rec i { width:11px; height:11px; border-radius:50%; background:#F0664A; display:block; }
+  .line { display:flex; gap:16px; font-size:26px; line-height:1.5; padding:8px 0; }
+  .line .ts { color:#7C6B94; min-width:70px; font-size:22px; padding-top:4px; }
+  .line .tx { flex:1; }
+  .line .tx mark { background:rgba(240,102,74,.16); color:#C4341B; border-radius:6px; padding:0 5px; }
+  .line .who { color:#6B5A85; font-size:19px; padding-top:6px; white-space:nowrap; }
+
+  .scripts {
+    margin-top:auto; display:flex; align-items:center; gap:26px;
+    font-size:33px; color:rgba(243,238,233,.74);
+  }
+  .wave { display:flex; align-items:center; gap:7px; margin-left:auto; height:60px; }
+  .bar { width:7px; border-radius:4px; background:#F4A47E; }
+
+  .foot {
+    margin-top:26px; padding-top:26px; border-top:1.8px solid rgba(243,238,233,.22);
+    display:flex; align-items:flex-end; justify-content:space-between;
+  }
+  .url { font-size:38px; font-weight:700; letter-spacing:-.6px; }
+  .url span { color:#F0664A; }
+  .note { font-size:21px; color:rgba(243,238,233,.84); text-align:right; line-height:1.4; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="blob"></div>
+  <div class="wrap">
+    <!-- official Doppio logo, unaltered except the prescribed dark-background recolour (#3B2C56 -> #F3EEE9) -->
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100" role="img" aria-label="Doppio">
+      <defs><clipPath id="y"><circle cx="42" cy="46" r="26"/></clipPath></defs>
+      <circle cx="42" cy="46" r="26" fill="#F3EEE9"/>
+      <circle cx="62" cy="58" r="22" fill="#F0664A"/>
+      <circle cx="62" cy="58" r="22" fill="#F4A47E" clip-path="url(#y)"/>
+      <text x="100" y="68" font-family="Outfit" font-weight="700" font-size="50" fill="#F3EEE9">Dop<tspan fill="#F0664A">p</tspan>io</text>
+    </svg>
+
+    <h1>Your meeting,<br>written down in<br><em>60+ languages.</em></h1>
+
+    <div class="sub">
+      Bangla to English mid-sentence, and Doppio follows the switch:
+      <b>one transcript, speaker labels, no lost half-sentence.</b>
+    </div>
+
+    <div class="chips">
+      <div class="chip on">No bot joins</div>
+      <div class="chip">Audio isn't kept</div>
+      <div class="chip">Meetings, classes, calls</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div class="t">Live transcript</div>
+        <div class="rec"><i></i>example</div>
+      </div>
+      <div class="line">
+        <div class="ts">00:12</div>
+        <div class="tx">আমরা <mark>next sprint</mark> এ শুধু payment flow টা করব।</div>
+        <div class="who">Rafi</div>
+      </div>
+      <div class="line">
+        <div class="ts">00:18</div>
+        <div class="tx">Right, <mark>deadline is Friday</mark>. ঠিক আছে?</div>
+        <div class="who">Meera</div>
+      </div>
+      <div class="line">
+        <div class="ts">00:23</div>
+        <div class="tx">হ্যাঁ, Friday. তারপর আমরা <mark>QA শুরু করব</mark>.</div>
+        <div class="who">Rafi</div>
+      </div>
+    </div>
+
+    <div class="scripts">
+      <div>বাংলা</div><div>English</div><div>Español</div><div>日本語</div><div>العربية</div>
+      <div class="wave">
+        <div class="bar" style="height:24px"></div>
+        <div class="bar" style="height:48px"></div>
+        <div class="bar" style="height:34px"></div>
+        <div class="bar" style="height:58px"></div>
+        <div class="bar" style="height:40px"></div>
+        <div class="bar" style="height:52px"></div>
+        <div class="bar" style="height:28px"></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="url">hey<span>doppio</span>.com</div>
+      <div class="note">Free: 2 hours a month.<br>No card.</div>
+    </div>
+  </div>
+</body>
+</html>
