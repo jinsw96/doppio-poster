@@ -35,11 +35,25 @@ if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
   fail('POST.json must be a JSON object');
 }
 
+// Accept every post-address shape the rules allow: x.com or twitter.com, an
+// optional www./mobile. prefix, and X's own /i/web/status/<id> form, with any
+// query or fragment after the id read past. A bare numeric id is refused: the
+// gate wants the address, not just the id.
+const POST_ADDRESS = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:[A-Za-z0-9_]+\/status|[iI]\/web\/status)\/(\d+)(?:[?#].*)?$/;
+
 const url = (parsed as Record<string, unknown>).url;
-if (typeof url !== 'string' || !/^https:\/\/(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(url)) {
+const match = typeof url === 'string' ? POST_ADDRESS.exec(url) : null;
+if (!match) {
   fail(`POST.json url is not an X post address: ${String(url)}`);
 }
 
+// The address goes into the output as it is written in POST.json, trimmed: the
+// gate compares it with the post the house read, so nothing is rewritten here.
+// Only the id is logged, and two runs of the same commit therefore write the
+// same bytes.
+const postId = match[1];
+const address = (url as string).trim();
+
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'POST.json'), `${JSON.stringify({ url })}\n`, 'utf8');
-process.stdout.write(`handed in ${url}\n`);
+writeFileSync(join(outDir, 'POST.json'), `${JSON.stringify({ url: address })}\n`, 'utf8');
+process.stdout.write(`handed in post ${postId}: ${address}\n`);
